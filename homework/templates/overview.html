@@ -5,6 +5,7 @@
 {% block crumb_sub %}{{ "校内清单" if kind == "in_school" else ("校外清单" if kind == "extra_school" else "打卡与维护") }}{% endblock %}
 
 {% block content %}
+<link rel="stylesheet" href="{{ url_for('views.static', filename='css/overview-doodle.css') }}?v=20261120">
 <div class="stats">
   <div class="stat">
     <div class="label" id="doneStatLabel">今日确认完成</div>
