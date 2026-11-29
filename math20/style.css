@@ -245,6 +245,11 @@ body {
     color: #fff;
 }
 
+.mode-btn.multiplication {
+    background: linear-gradient(135deg, #f472b6 0%, #a855f7 100%);
+    color: #fff;
+}
+
 .back-btn {
     padding: 0.8rem 2rem;
     font-size: 1.1rem;
@@ -885,6 +890,15 @@ body {
 
 #gameScreen.mode-triple-mixed .question-block {
     background: linear-gradient(135deg, #14b8a6 0%, #0ea5e9 100%);
+}
+
+/* 乘法口诀模式 - 玫红 */
+#gameScreen.mode-multiplication {
+    background: linear-gradient(180deg, #c026d3 0%, #86198f 100%);
+}
+
+#gameScreen.mode-multiplication .question-block {
+    background: linear-gradient(135deg, #f472b6 0%, #a855f7 100%);
 }
 
 /* ==================== 动画效果 ==================== */

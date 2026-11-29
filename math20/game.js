@@ -111,6 +111,35 @@ const BadgeSystem = {
     }
 };
 
+// ==================== 乘法口诀 ====================
+const MultiplicationHelper = {
+    digits: ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九'],
+
+    // 把 1-81 转换成中文数字
+    toChinese(num) {
+        if (num < 10) return this.digits[num];
+        if (num === 10) return '十';
+        if (num < 20) return '十' + this.digits[num % 10];
+
+        const tens = Math.floor(num / 10);
+        const ones = num % 10;
+        return this.digits[tens] + '十' + (ones ? this.digits[ones] : '');
+    },
+
+    // 生成标准口诀，如 三七二十一、三三得九
+    phrase(num1, num2) {
+        const small = Math.min(num1, num2);
+        const large = Math.max(num1, num2);
+        const product = num1 * num2;
+        const prefix = this.digits[small] + this.digits[large];
+
+        if (product < 10) return `${prefix}得${this.toChinese(product)}`;
+        // 标准口诀中 2×5 读作“二五一十”
+        if (product === 10) return `${prefix}一十`;
+        return `${prefix}${this.toChinese(product)}`;
+    }
+};
+
 // ==================== 倒计时控制器 ====================
 const TimerController = {
     intervalId: null,
@@ -180,7 +209,7 @@ const TimerController = {
 // ==================== 游戏状态 ====================
 let gameState = {
     answerMode: null,     // 'choice' 或 'input'
-    mathMode: null,        // 'addition', 'subtraction', 'mixed'
+    mathMode: null,        // 'addition', 'subtraction', 'mixed', 'multiplication'
     difficulty: 'easy',    // 'easy' 20以内, 'hard' 100以内
     questions: [],         // 题目列表
     currentIndex: 0,       // 当前题目索引
@@ -368,8 +397,67 @@ const QuestionGenerator = {
         }
     },
 
+    // 生成乘法口诀题目列表（1-9 全表随机抽取，不重复）
+    generateMultiplicationList(count) {
+        const pool = [];
+        for (let num1 = 1; num1 <= 9; num1++) {
+            for (let num2 = num1; num2 <= 9; num2++) {
+                pool.push({
+                    num1,
+                    num2,
+                    num3: null,
+                    operator1: '×',
+                    operator2: null,
+                    answer: num1 * num2
+                });
+            }
+        }
+
+        return this.shuffleArray(pool).slice(0, count);
+    },
+
+    // 生成乘法选项（一个正确答案 + 两个相邻口诀结果干扰项）
+    generateMultiplicationOptions(question) {
+        const { num1, num2, answer } = question;
+        const candidates = [
+            num1 * (num2 + 1),
+            num1 * (num2 - 1),
+            (num1 + 1) * num2,
+            (num1 - 1) * num2,
+            answer + num1,
+            answer - num1,
+            answer + num2,
+            answer - num2,
+            answer + 1,
+            answer - 1
+        ].filter(value => value >= 1 && value <= 81 && value !== answer);
+
+        const options = [answer];
+        this.shuffleArray([...new Set(candidates)]).forEach(value => {
+            if (options.length < 3 && !options.includes(value)) {
+                options.push(value);
+            }
+        });
+
+        // 1×1 等特殊情况候选项不足时，用相近数值补齐
+        while (options.length < 3) {
+            const offset = Math.floor(Math.random() * 9) + 1;
+            const value = Math.random() > 0.5 ? answer + offset : answer - offset;
+
+            if (value >= 1 && value <= 81 && !options.includes(value)) {
+                options.push(value);
+            }
+        }
+
+        return this.shuffleArray(options);
+    },
+
     // 生成题目列表
     generateList(mode, count) {
+        if (mode === 'multiplication') {
+            return this.generateMultiplicationList(count);
+        }
+
         const questions = [];
         for (let i = 0; i < count; i++) {
             let question;
@@ -637,9 +725,9 @@ const GameController = {
 
     // 开始游戏
     start(mathMode) {
-        // 重置状态
+        // 重置状态（乘法口诀固定使用三选一）
         gameState = {
-            answerMode: gameState.answerMode,
+            answerMode: mathMode === 'multiplication' ? 'choice' : gameState.answerMode,
             mathMode: mathMode,
             difficulty: currentDifficulty,
             questions: QuestionGenerator.generateList(mathMode, CONFIG.TOTAL_QUESTIONS),
@@ -687,6 +775,8 @@ const GameController = {
             elements.screens.game.classList.add('mode-triple-subtraction');
         } else if (mode === 'triple-mixed') {
             elements.screens.game.classList.add('mode-triple-mixed');
+        } else if (mode === 'multiplication') {
+            elements.screens.game.classList.add('mode-multiplication');
         }
     },
 
@@ -749,7 +839,9 @@ const GameController = {
         elements.game.inputModeArea.style.display = 'none';
 
         // 生成选项
-        const options = QuestionGenerator.generateOptions(question.answer);
+        const options = gameState.mathMode === 'multiplication'
+            ? QuestionGenerator.generateMultiplicationOptions(question)
+            : QuestionGenerator.generateOptions(question.answer);
         elements.game.answerOptions.innerHTML = options.map(opt =>
             `<button class="option-btn" data-answer="${opt}">${opt}</button>`
         ).join('');
@@ -844,9 +936,16 @@ const GameController = {
 
     // 显示反馈
     showFeedback(isCorrect) {
+        // 乘法模式在反馈中带出对应口诀
+        let phrase = '';
+        if (gameState.mathMode === 'multiplication') {
+            const question = gameState.questions[gameState.currentIndex];
+            phrase = `（${MultiplicationHelper.phrase(question.num1, question.num2)}）`;
+        }
+
         const feedback = isCorrect
-            ? { icon: '🎉', text: '恭喜成功！', class: 'success' }
-            : { icon: '💪', text: '下次努力！', class: 'error' };
+            ? { icon: '🎉', text: `恭喜成功！${phrase}`, class: 'success' }
+            : { icon: '💪', text: `下次努力！${phrase}`, class: 'error' };
 
         // 播放音效
         if (isCorrect) {

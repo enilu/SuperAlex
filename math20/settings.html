@@ -209,6 +209,7 @@
         .math-mode-addition { color: #28a745; }
         .math-mode-subtraction { color: #007bff; }
         .math-mode-mixed { color: #fd7e14; }
+        .math-mode-multiplication { color: #c026d3; }
 
         .import-section {
             margin-top: 15px;
@@ -680,7 +681,7 @@
                         <div class="detail-item">
                             <span class="detail-label">运算模式</span>
                             <span class="detail-value math-mode-${record.mathMode}">
-                                ${record.mathMode === 'addition' ? '加法' : record.mathMode === 'subtraction' ? '减法' : '混合'}
+                                ${record.mathMode === 'multiplication' ? '乘法口诀' : record.mathMode === 'addition' ? '加法' : record.mathMode === 'subtraction' ? '减法' : '混合'}
                             </span>
                         </div>
                         <div class="detail-item">
