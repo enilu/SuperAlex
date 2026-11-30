@@ -14,13 +14,15 @@ MODE="${SUPERALEX_DEPLOY_MODE:-auto}"   # auto | local | remote
 
 DRY_RUN=0
 SKIP_BACKUP=0
+ONLY=""
 
 usage() {
   cat <<'EOF'
-deploy-superalex.sh [--dry-run] [--skip-backup]
+deploy-superalex.sh [--dry-run] [--skip-backup] [--only ai-trainer]
 
   --dry-run       只列出将要打包的路径，不备份、不发布
   --skip-backup   跳过 /root/backups/superalex-<时间戳> 备份（不推荐）
+  --only ai-trainer  仅发布人工智能训练师练习平台与考试攻略
 
 部署模式（SUPERALEX_DEPLOY_MODE 可强制指定）：
   local   在 cloud-host 上执行，站点目录已在本机，直接覆盖发布
@@ -33,6 +35,11 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --dry-run) DRY_RUN=1; shift ;;
     --skip-backup) SKIP_BACKUP=1; shift ;;
+    --only)
+      if [[ "${2:-}" != "ai-trainer" ]]; then
+        echo "--only 目前仅支持 ai-trainer" >&2; exit 2
+      fi
+      ONLY="$2"; shift 2 ;;
     -h|--help) usage; exit 0 ;;
     *) echo "未知参数: $1" >&2; usage; exit 2 ;;
   esac
@@ -84,7 +91,10 @@ remote_exec() {
 cd "$ROOT"
 
 payload=()
-for item in index.html favicon.svg README.md assets MornGo math20 TangPoem Kingdom3 PinyinMatch ColorMatch fitlog; do
+for item in index.html favicon.svg README.md assets MornGo math20 TangPoem Kingdom3 PinyinMatch ColorMatch fitlog ai-trainer; do
+  if [[ -n "$ONLY" && "$item" != "$ONLY" ]]; then
+    continue
+  fi
   if [[ -e "$item" ]]; then
     payload+=("$item")
   fi

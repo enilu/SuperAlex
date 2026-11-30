@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="人工智能训练师三级本地练习平台，包含理论题库、错题复习与操作技能资料。">
+  <title>知练 · 人工智能训练师</title>
+  <link rel="stylesheet" href="styles.css?v=20261130-1">
+</head>
+<body>
+  <a href="#main" class="skip-link">跳到主要内容</a>
+  <aside class="sidebar">
+    <a class="brand" href="#home"><span class="brand-symbol">知</span><span>知练<span class="brand-en">AI TRAINER LAB</span></span></a>
+    <div class="course-badge"><span class="status-dot"></span>人工智能训练师<span>三级</span></div>
+    <div class="nav-label">我的学习</div>
+    <nav id="navigation" aria-label="主导航"></nav>
+    <div class="sidebar-bottom"><div class="offline-symbol">✓</div><strong>专注练习，循序掌握</strong><p>进度保存在当前浏览器<br>无需登录，记录仅在本机</p><button class="text-button" id="export-progress">导出学习记录 <span aria-hidden="true">↗</span></button><button class="text-button" id="import-progress">导入学习记录 <span aria-hidden="true">↙</span></button><input id="import-file" type="file" accept=".json,application/json" hidden></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div class="breadcrumb">学习空间 <span>/</span> <strong id="page-label">学习概览</strong></div><div class="topbar-right"><a class="study-plan-link" href="plan.html">考试攻略与计划</a><span class="local-status"><i></i> 浏览器学习版</span><span class="avatar" aria-label="我的学习空间">我</span></div></header>
+    <main id="main" tabindex="-1"></main>
+    <footer>知练 · 人工智能训练师三级 <span>题目与答案来自提供的复习资料</span></footer>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script>
+  <script src="practical-data.js"></script>
+  <script src="practical-engine.js"></script>
+  <script src="practical-view.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
