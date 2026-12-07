@@ -5,9 +5,9 @@ description: 将 SuperAlex 游戏站或学习工作台 homework（原学习资�
 
 # SuperAlex 部署到 cloud-host
 
-把本仓库的静态内容（游戏站）和 homework 工作台发布到 `root@cloud-host` 上已有的 Nginx 站点。本机已配置免密：`ssh root@cloud-host`。
+把本仓库的静态内容（游戏站）和 homework 工作台发布到 `root@cloud-host` 上已有的 Nginx 站点。登录统一使用 DBX 保存连接；按聚合工作区本机 `config/server-connections.local.json` 的 `cloud-host` 用途键定位，先读取本机 `dbx` Skill，列举并核对地址、端口、root 账号及 provider，再用本次返回 ID 执行。失败直接报告，不使用 Motty/Tabby 或独立 SSH 客户端。下例 `<ID>` 均替换为本次核对的 DBX ID。
 
-部署方式固定为 **git 拉取发布**：本地提交并 push，登录服务器进入源码目录 `/root/workspace/SuperAlex` 执行 `git pull`，再在该目录里运行部署脚本。**禁止从开发机 scp / tar 直传站点目录**（脚本的 remote 模式只是后备，不是规范流程）。
+部署方式固定为 **git 拉取发布**：本地提交并 push，登录服务器进入源码目录 `/root/workspace/SuperAlex` 执行 `git pull`，再在该目录里运行部署脚本。**禁止从开发机 scp / tar 直传站点目录**（在 DBX 登录后的服务器执行脚本 local 模式，不使用开发机 remote 模式）。
 
 同域名有三个根，先按用户口令选目标，不要混发：
 
@@ -33,7 +33,7 @@ description: 将 SuperAlex 游戏站或学习工作台 homework（原学习资�
 
 ## 硬规则
 
-1. 部署前先 `ssh root@cloud-host` 读取 `/root/SERVER-SITES.md` 的 SuperAlex 段和 Nginx 变更规范，再核对有效配置。该文件是快照，线上问题必须以 `nginx -t` / `nginx -T` 和实际目录为准。
+1. 部署前先通过 DBX SSH 读取 `/root/SERVER-SITES.md` 的 SuperAlex 段和 Nginx 变更规范，再核对有效配置。该文件是快照，线上问题必须以 `nginx -t` / `nginx -T` 和实际目录为准。
 2. 按目标写入对应目录，禁止串站：
    - 游戏：只写 `/opt/microapp-store/site/superalex`
    - homework：只写 `/opt/microapp-store/site/homework` 下的页面和 `data/homework.json`，禁止改 `files/`、`assets/vendor/`、`/root/private-learning-library/`
@@ -55,8 +55,8 @@ description: 将 SuperAlex 游戏站或学习工作台 homework（原学习资�
 5. 服务器实时事实：
 
 ```bash
-ssh -o BatchMode=yes root@cloud-host 'sed -n "1,140p" /root/SERVER-SITES.md'
-ssh -o BatchMode=yes root@cloud-host 'cat /etc/nginx/sites-available/superalex.enilu.cn'
+dbx ssh exec <ID> 'sed -n "1,140p" /root/SERVER-SITES.md' --allow-exec --timeout 30s --json
+dbx ssh exec <ID> 'cat /etc/nginx/sites-available/superalex.enilu.cn' --allow-exec --timeout 30s --json
 ```
 
 聚合工作区根目录如果有一份 `SERVER-SITES.md`，只是离线副本，以服务器文件为准。
@@ -65,7 +65,7 @@ ssh -o BatchMode=yes root@cloud-host 'cat /etc/nginx/sites-available/superalex.e
 
 | 项 | 值 |
 | --- | --- |
-| SSH | `ssh root@cloud-host` |
+| SSH | DBX `cloud-host` 用途键对应的保存连接 |
 | 公网 | `https://superalex.enilu.cn/`（HTTP 一律 301 到 HTTPS） |
 | 静态根 | `/opt/microapp-store/site/superalex` |
 | Nginx | `/etc/nginx/sites-available/superalex.enilu.cn`，已在 `sites-enabled` 软链接 |
@@ -83,21 +83,21 @@ homework 维护说明以仓库 `homework/README.md` 为准。
 3. 服务器拉取：
 
 ```bash
-ssh -o BatchMode=yes -o ConnectTimeout=10 root@cloud-host 'cd /root/workspace/SuperAlex && git fetch origin && git status -sb && git pull --ff-only'
+dbx ssh exec <ID> 'cd /root/workspace/SuperAlex && git fetch origin && git status -sb && git pull --ff-only' --allow-exec --timeout 30s --json
 ```
 
    拉取后 HEAD 必须等于 `origin/main`；`git status` 有本地改动或冲突就停下处理，不要在服务器上手工改文件。服务器仓库 remote 是 SSH 协议 `git@github.com:enilu/SuperAlex.git`（2026-09-27 起，服务器到 github.com 的 HTTPS 443 不通）；若突然拉不动，先在服务器上确认 remote 和网络，不要改用拷贝文件的方式绕过。
 4. 连通性（在服务器上执行）：
 
 ```bash
-ssh -o BatchMode=yes -o ConnectTimeout=10 root@cloud-host 'test -d /opt/microapp-store/site/superalex && test -d /opt/microapp-store/site/homework/files && test -f /root/SERVER-SITES.md && nginx -t'
+dbx ssh exec <ID> 'test -d /opt/microapp-store/site/superalex && test -d /opt/microapp-store/site/homework/files && test -f /root/SERVER-SITES.md && nginx -t' --allow-exec --timeout 30s --json
 ```
 
 5. 用户明确要求后再部署。先 dry-run 给出发包清单（在服务器仓库根目录执行，脚本自动进入 local 模式）：
 
 ```bash
-ssh -o BatchMode=yes root@cloud-host 'cd /root/workspace/SuperAlex && bash doc/ai/skills/common/cloud-host-deploy/scripts/deploy-superalex.sh --dry-run'
-ssh -o BatchMode=yes root@cloud-host 'cd /root/workspace/SuperAlex && bash doc/ai/skills/common/cloud-host-deploy/scripts/deploy-homework.sh --dry-run'
+dbx ssh exec <ID> 'cd /root/workspace/SuperAlex && bash doc/ai/skills/common/cloud-host-deploy/scripts/deploy-superalex.sh --dry-run' --allow-exec --timeout 30s --json
+dbx ssh exec <ID> 'cd /root/workspace/SuperAlex && bash doc/ai/skills/common/cloud-host-deploy/scripts/deploy-homework.sh --dry-run' --allow-exec --timeout 30s --json
 ```
 
 6. 确认后执行对应脚本（同样在服务器仓库根目录）。`deploy-homework.sh` 自动完成：venv 依赖 → 备份（sqlite/uploads/files 硬链/页面/nginx 配置，保留 14 天）→ 迁移 → 同步回滚静态页 → `systemctl restart homework-workbench` → 公网抽检（含 private 直链 401/302 拦截）；`--backup` 供 cron 每日调用。
@@ -128,7 +128,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://superalex.enilu.cn/game/       
 服务状态与日志：
 
 ```bash
-ssh root@cloud-host 'systemctl status homework-workbench --no-pager | head -8; journalctl -u homework-workbench -n 30 --no-pager'
+dbx ssh exec <ID> 'systemctl status homework-workbench --no-pager | head -8; journalctl -u homework-workbench -n 30 --no-pager' --allow-exec --timeout 30s --json
 ```
 
 交付时写清：目标、本地提交号与服务器 `git log -1`（两者必须一致）、同步了哪些路径、备份路径、homework 是否动过 `files/`（必须没有）、是否改 Nginx、公网抽检结果、未覆盖风险。

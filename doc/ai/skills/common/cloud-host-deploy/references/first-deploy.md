@@ -2,7 +2,7 @@
 
 仅当 cloud-host 上还没有 `homework-workbench` 服务时使用本篇，完成一次性安装。日常更新走 `SKILL.md` 的常规流程（`deploy-homework.sh`），不要重复本篇步骤。
 
-所有命令在服务器上执行（`ssh root@cloud-host`）。遵守 `SKILL.md` 硬规则：先备份、不写 `/` 与 `/game/` 目录、密钥不入 Git、改 Nginx 必须 `nginx -t` 后 reload。
+所有命令在服务器上执行（通过已核对的 DBX SSH 连接）。遵守 `SKILL.md` 硬规则：先备份、不写 `/` 与 `/game/` 目录、密钥不入 Git、改 Nginx 必须 `nginx -t` 后 reload。
 
 ## 前提核对
 
