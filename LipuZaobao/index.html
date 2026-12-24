@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>离谱早报 · 往期目录</title>
+<style>
+  :root {
+    --ink: #1c2b45;
+    --ink-soft: #43526e;
+    --orange: #ff6b2c;
+    --yellow: #ffc533;
+    --blue: #2ea8e0;
+    --deep: #1b3a6b;
+    --pink: #ff4d6d;
+    --green: #2fbf71;
+    --purple: #8a63d2;
+    --paper: #fffdf6;
+    --card: #ffffff;
+    --line: rgba(27, 58, 107, 0.14);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--paper);
+    background-image: radial-gradient(rgba(28, 43, 69, 0.065) 0.7px, transparent 0.7px);
+    background-size: 16px 16px;
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", "Hiragino Sans GB", sans-serif;
+    line-height: 1.6;
+  }
+
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px 18px 44px;
+  }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  .back-link {
+    color: var(--deep);
+    text-decoration: none;
+    font-weight: 700;
+    padding: 5px 12px;
+    border: 1.5px solid var(--deep);
+    border-radius: 999px;
+    background: #fff;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  .back-link:hover {
+    background: var(--yellow);
+    transform: translateY(-1px);
+  }
+
+  .colourbar {
+    display: flex;
+    height: 8px;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(27, 58, 107, 0.12);
+  }
+
+  .colourbar i {
+    flex: 1;
+  }
+  .colourbar i:nth-child(1) { background: var(--orange); }
+  .colourbar i:nth-child(2) { background: var(--yellow); }
+  .colourbar i:nth-child(3) { background: var(--green); }
+  .colourbar i:nth-child(4) { background: var(--blue); }
+  .colourbar i:nth-child(5) { background: var(--purple); }
+  .colourbar i:nth-child(6) { background: var(--pink); }
+
+  header {
+    text-align: center;
+    padding: 10px 12px 26px;
+  }
+
+  header h1 {
+    font-size: clamp(40px, 7vw, 60px);
+    line-height: 1.08;
+    letter-spacing: 0.08em;
+    font-weight: 900;
+    color: var(--deep);
+    text-shadow: 3px 3px 0 var(--yellow);
+  }
+
+  header h1 span {
+    color: var(--orange);
+    text-shadow: 3px 3px 0 rgba(27, 58, 107, 0.3);
+  }
+
+  .mast-en {
+    margin-top: 8px;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+
+  .slogan {
+    display: inline-block;
+    margin-top: 12px;
+    background: var(--deep);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    padding: 6px 18px;
+    border-radius: 999px;
+    transform: rotate(-1deg);
+    box-shadow: 0 4px 10px rgba(27, 58, 107, 0.18);
+  }
+
+  .intro {
+    margin: 14px auto 0;
+    max-width: 600px;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 8px 2px 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px dashed var(--line);
+  }
+
+  .section-title h2 {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--deep);
+  }
+
+  .count-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--deep);
+    background: #fff3c4;
+    border: 1.5px solid var(--yellow);
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 2px solid var(--deep);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 5px 5px 0 rgba(27, 58, 107, 0.14);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 7px 8px 0 rgba(27, 58, 107, 0.18);
+  }
+
+  .card-stripe {
+    height: 7px;
+  }
+  .stripe-blue { background: linear-gradient(90deg, var(--blue), var(--green)); }
+  .stripe-orange { background: linear-gradient(90deg, var(--orange), var(--yellow)); }
+  .stripe-purple { background: linear-gradient(90deg, var(--purple), var(--pink)); }
+
+  .card-body {
+    padding: 16px 16px 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 10px;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .issue-badge {
+    font-size: 12px;
+    font-weight: 900;
+    color: #fff;
+    background: var(--deep);
+    padding: 3px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+
+  .issue-badge.latest {
+    background: var(--orange);
+  }
+
+  .edition-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+
+  .card h3 {
+    font-size: 20px;
+    line-height: 1.3;
+    font-weight: 900;
+    color: var(--deep);
+  }
+
+  .topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .topics span {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    background: #f4f7fc;
+    border: 1px solid #dbe4f3;
+    border-radius: 8px;
+    padding: 2px 8px;
+  }
+
+  .actions {
+    margin-top: auto;
+    padding-top: 10px;
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 2px solid var(--deep);
+    transition: opacity 0.15s ease, transform 0.12s ease;
+  }
+
+  .btn:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+
+  .btn-primary {
+    background: var(--deep);
+    color: #fff;
+  }
+
+  .btn-secondary {
+    background: #fff9e6;
+    color: var(--deep);
+  }
+
+  .tip-box {
+    margin-top: 26px;
+    padding: 14px 16px;
+    background: #fff;
+    border: 2px dashed var(--blue);
+    border-radius: 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  .tip-box b {
+    color: var(--deep);
+  }
+
+  footer {
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 2px solid var(--line);
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  footer .staff {
+    font-weight: 700;
+    color: var(--deep);
+    margin-bottom: 4px;
+  }
+
+  @media (max-width: 520px) {
+    .wrap { padding: 14px 12px 32px; }
+    .card h3 { font-size: 18px; }
+    .actions { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back-link" href="../">← 返回 SuperAlex</a>
+      <span>彩色 A4 单页科普小报</span>
+    </div>
+
+    <div class="colourbar" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+
+    <header>
+      <h1>离谱<span>早报</span></h1>
+      <div class="mast-en">LIPU MORNING POST · SCIENCE FOR KIDS</div>
+      <div class="slogan">离谱早报，全靠不编乱造</div>
+      <p class="intro">看着离谱、其实全是真事——每期挑选 3～4 条日常里说不清的有趣常识，适合在线阅读，也可以直接用 PDF 打印成一张 A4 小报。</p>
+    </header>
+
+    <div class="section-title">
+      <h2>往期目录</h2>
+      <span class="count-pill">已更新 3 期</span>
+    </div>
+
+    <main class="grid">
+      <article class="card">
+        <div class="card-stripe stripe-blue"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="issue-badge latest">第 03 期 · 最新</span>
+            <span class="edition-tag">3 条版 · A4 单页</span>
+          </div>
+          <h3>水、盐、光和雾</h3>
+          <div class="topics">
+            <span>海水为什么咸</span>
+            <span>天为什么蓝</span>
+            <span>大雾怎么来的</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="./离谱早报_第03期_3条版.html">在线阅读</a>
+            <a class="btn btn-secondary" href="./离谱早报_第03期_3条版.pdf" target="_blank" rel="noopener">PDF 版</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-stripe stripe-orange"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="issue-badge">第 02 期</span>
+            <span class="edition-tag">4 条版 · A4 单页</span>
+          </div>
+          <h3>宇宙不按整数走</h3>
+          <div class="topics">
+            <span>一年不是整数</span>
+            <span>一月不是整数</span>
+            <span>一天不是整数</span>
+            <span>哈气为什么白</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="./离谱早报_第02期_4条版.html">在线阅读</a>
+            <a class="btn btn-secondary" href="./离谱早报_第02期_4条版.pdf" target="_blank" rel="noopener">PDF 版</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-stripe stripe-purple"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="issue-badge">第 01 期</span>
+            <span class="edition-tag">4 条版 · A4 单页</span>
+          </div>
+          <h3>宇宙不按套路走</h3>
+          <div class="topics">
+            <span>圆周率</span>
+            <span>宇宙大小</span>
+            <span>最大的恒星</span>
+            <span>爸爸的手机</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="./离谱早报_第01期_4条版.html">在线阅读</a>
+            <a class="btn btn-secondary" href="./离谱早报_第01期_4条版.pdf" target="_blank" rel="noopener">PDF 版</a>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <div class="tip-box">
+      <b>打印小贴士：</b>推荐直接打开 <b>PDF 版</b> 打印；或在 HTML 页面按 <b>Ctrl+P</b>，纸张选 A4、方向纵向、边距选「无」、勾选「背景图形」，一页正好。
+    </div>
+
+    <footer>
+      <div class="staff">总编辑 轩轩 / 副编辑 路飞 / 设计 maggie / 打酱油 奶奶</div>
+      <div>插图由 AI 绘制，仅作示意；正文数据来自公开天文、海洋、气象与盐业资料。</div>
+    </footer>
+  </div>
+</body>
+</html>
