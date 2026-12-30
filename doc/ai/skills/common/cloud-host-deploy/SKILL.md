@@ -15,7 +15,7 @@ description: 将 SuperAlex 游戏站或学习工作台 homework（原学习资�
 | --- | --- | --- | --- |
 | 部署 SuperAlex / 上线游戏 | 游戏首页 | 仓库根（各游戏目录） | `/opt/microapp-store/site/superalex` |
 | 部署 homework / 学习工作台 | Flask 应用 + 回滚静态页 | `homework/` | 服务 `homework-workbench`；静态副本 `/opt/microapp-store/site/homework` |
-| 部署离谱早报 / 上线 /zaobao | 离谱早报目录页 + 各期 HTML/PDF | `LipuZaobao/` | `/opt/microapp-store/site/superalex/LipuZaobao`（线上 `/zaobao/`） |
+| 部署离谱早报 / 上线 /zaobao | 离谱早报目录页 + 各期 HTML/PDF | `zaobao/` | `/opt/microapp-store/site/superalex/zaobao`（线上 `/zaobao/`） |
 | （本 skill 不处理） | `/game/` 微应用 | 无 | `/opt/microapp-store/site/game` |
 
 ## 何时使用
@@ -73,9 +73,9 @@ dbx ssh exec <ID> 'cat /etc/nginx/sites-available/superalex.enilu.cn' --allow-ex
 | homework 服务 | `homework-workbench.service` → `127.0.0.1:8085`（waitress，venv `/var/lib/homework-workbench/venv`） |
 | 同域但禁止误伤 | `/homework/` 反代工作台（`/homework/files/` 静态直出）；`/game/` → `/opt/microapp-store/site/game/` |
 
-游戏发布内容：根目录 `index.html`、`favicon.svg`，以及 `MornGo/`、`math20/`、`TangPoem/`、`Kingdom3/`、`PinyinMatch/`、`ColorMatch/`、`LipuZaobao/`。有根目录 `assets/` 时一并同步。
+游戏发布内容：根目录 `index.html`、`favicon.svg`，以及 `MornGo/`、`math20/`、`TangPoem/`、`Kingdom3/`、`PinyinMatch/`、`ColorMatch/`、`zaobao/`。有根目录 `assets/` 时一并同步。
 
-离谱早报（`LipuZaobao/`）：只同步目录页 `index.html` 与各期自包含 HTML/PDF（插图 base64 内嵌，没有额外资源目录）。期次卡片**硬编码在 `LipuZaobao/index.html`**，新增一期必须同时改卡片、把 `latest` 标记挪到最新一期并更新 `count-pill` 期数；漏改会出现「文件上线了、目录页还是旧期数」。验收看 `Content-Type`：该目录会把缺失文件兜回目录页，返回 200 + `text/html` 说明文件其实没同步上去。
+离谱早报（`zaobao/`，线上 `/zaobao/` 就是这个目录名，Nginx 没有专门 location，靠静态根同名目录直出）：只同步目录页 `index.html` 与各期自包含 HTML/PDF（插图 base64 内嵌，没有额外资源目录）。期次卡片**硬编码在 `zaobao/index.html`**，新增一期必须同时改卡片、把 `latest` 标记挪到最新一期并更新 `count-pill` 期数；漏改会出现「文件上线了、目录页还是旧期数」。验收看 `Content-Type`：该目录会把缺失文件兜回目录页，返回 200 + `text/html` 说明文件其实没同步上去。
 
 homework 维护说明以仓库 `homework/README.md` 为准。
 

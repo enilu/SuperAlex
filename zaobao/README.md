@@ -24,14 +24,14 @@
 
 ## 线上发布
 
-**在线地址：<https://superalex.enilu.cn/zaobao/>**（线上 `/zaobao/` 由本目录 `LipuZaobao/` 直出；站点首页已有「离谱早报」入口卡片）
+**在线地址：<https://superalex.enilu.cn/zaobao/>**（线上 `/zaobao/` 就是本目录 `zaobao/` 的静态直出；站点首页已有「离谱早报」入口卡片）
 
 发布走 SuperAlex 统一的 cloud-host 流程，说明见 `doc/ai/skills/common/cloud-host-deploy/SKILL.md`：
 
-1. 本地把新一期 HTML / PDF 放进本目录 `LipuZaobao/`，并**手改本目录 `index.html` 的期次卡片**：新增卡片、把 `latest` 标记挪到最新一期、更新 `count-pill` 的期数。
+1. 本地把新一期 HTML / PDF 放进本目录 `zaobao/`，并**手改本目录 `index.html` 的期次卡片**：新增卡片、把 `latest` 标记挪到最新一期、更新 `count-pill` 的期数。
 2. 本地提交并 push 到 `origin/main`。
 3. 服务器登录后：`cd /root/workspace/SuperAlex && git pull --ff-only`。
-4. 同一目录执行 `bash doc/ai/skills/common/cloud-host-deploy/scripts/deploy-superalex.sh`（先加 `--dry-run` 看清单；脚本的同步清单已含 `LipuZaobao`）。
+4. 同一目录执行 `bash doc/ai/skills/common/cloud-host-deploy/scripts/deploy-superalex.sh`（先加 `--dry-run` 看清单；脚本的同步清单已含 `zaobao`）。
 5. 验收：目录页 200；抽一期 PDF 必须返回 `Content-Type: application/pdf`。这个目录会把缺失文件兜回目录页，**返回 200 + `text/html` 就说明文件其实没同步上去**。
 
 注意：

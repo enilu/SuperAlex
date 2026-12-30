@@ -91,7 +91,7 @@ remote_exec() {
 cd "$ROOT"
 
 payload=()
-for item in index.html favicon.svg README.md assets MornGo math20 TangPoem Kingdom3 PinyinMatch ColorMatch fitlog ai-trainer LipuZaobao; do
+for item in index.html favicon.svg README.md assets MornGo math20 TangPoem Kingdom3 PinyinMatch ColorMatch fitlog ai-trainer zaobao; do
   if [[ -n "$ONLY" && "$item" != "$ONLY" ]]; then
     continue
   fi
