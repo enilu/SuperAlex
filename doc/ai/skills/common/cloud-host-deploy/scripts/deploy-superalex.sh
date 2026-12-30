@@ -91,7 +91,7 @@ remote_exec() {
 cd "$ROOT"
 
 payload=()
-for item in index.html favicon.svg README.md assets MornGo math20 TangPoem Kingdom3 PinyinMatch ColorMatch fitlog ai-trainer; do
+for item in index.html favicon.svg README.md assets MornGo math20 TangPoem Kingdom3 PinyinMatch ColorMatch fitlog ai-trainer LipuZaobao; do
   if [[ -n "$ONLY" && "$item" != "$ONLY" ]]; then
     continue
   fi
@@ -158,6 +158,7 @@ echo "验收:"
 for url in \
   "http://superalex.enilu.cn/" \
   "http://superalex.enilu.cn/MornGo/index.html" \
+  "http://superalex.enilu.cn/zaobao/" \
   "http://superalex.enilu.cn/homework/"
 do
   code="$(curl -sI -o /dev/null -w '%{http_code}' --connect-timeout 10 "$url" || true)"
